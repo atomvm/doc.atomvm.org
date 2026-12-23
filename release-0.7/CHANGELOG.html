@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Changelog &mdash; AtomVM 0.7.0-beta.1+git.a0bb8cd9 documentation</title>
+  <title>Changelog &mdash; AtomVM 0.7.0-beta.1+git.60bb9b96 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
@@ -17,7 +17,7 @@
     <link rel="canonical" href="https://doc.atomvm.org/main/CHANGELOG.html" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=2ddeec48"></script>
+      <script src="_static/documentation_options.js?v=1cc74d3f"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -284,6 +284,7 @@ and maps iteratively</p></li>
 stored configuration (for example in a crash report of that process) no longer exposes those
 passwords. Driver messages still carry them in plaintext, and this does not redact credentials in
 pending <code class="docutils literal notranslate"><span class="pre">sta_connect/1</span></code> requests, caller error reports or other diagnostic data</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">binary_to_term/1,2</span></code> now raises <code class="docutils literal notranslate"><span class="pre">badarg</span></code> instead of accepting references with no ID words</p></li>
 </ul>
 </section>
 <section id="removed">
@@ -433,6 +434,9 @@ Write and erase failures that previously threw an (undocumented)  exception now 
 <code class="docutils literal notranslate"><span class="pre">{error,</span> <span class="pre">{write,</span> <span class="pre">Reason}}</span></code>; commit failures return <code class="docutils literal notranslate"><span class="pre">{error,</span> <span class="pre">{flush,</span> <span class="pre">Reason}}</span></code>.</p></li>
 <li><p>Fixed <code class="docutils literal notranslate"><span class="pre">code:load_binary/3</span></code> crashing the VM when given a binary that is not a BEAM file, such as
 the gzip-compressed output of <code class="docutils literal notranslate"><span class="pre">beam_lib:strip/1</span></code>: it now returns <code class="docutils literal notranslate"><span class="pre">{error,</span> <span class="pre">badfile}</span></code></p></li>
+<li><p>Fixed building with Elixir 1.21 and later, where <code class="docutils literal notranslate"><span class="pre">elixirc</span></code> crashed while compiling exavmlib</p></li>
+<li><p>Fixed emscripten builds failing with emsdk 7.0.1 or later on a new compiler warning in the
+MbedTLS test programs, which are no longer built</p></li>
 </ul>
 </section>
 </section>
