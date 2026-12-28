@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Changelog &mdash; AtomVM 0.7.0-beta.1+git.b7715635 documentation</title>
+  <title>Changelog &mdash; AtomVM 0.7.0-beta.1+git.c8876738 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
@@ -17,7 +17,7 @@
     <link rel="canonical" href="https://doc.atomvm.org/main/CHANGELOG.html" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=6a312eaf"></script>
+      <script src="_static/documentation_options.js?v=9e7e0e40"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -462,6 +462,20 @@ decoding a fun with an index that the module does not have</p></li>
 lack of memory</p></li>
 <li><p>Fixed a use-after-free of the exception reason when the heap shrink fails while building a raw
 stacktrace</p></li>
+<li><p>Fixed <code class="docutils literal notranslate"><span class="pre">erlang:delete_element/2</span></code> accepting an index one past the end of the tuple: it
+returned a truncated tuple, and for the empty tuple built a corrupt term. It now raises
+<code class="docutils literal notranslate"><span class="pre">badarg</span></code>, as Erlang/OTP does</p></li>
+<li><p>Fixed <code class="docutils literal notranslate"><span class="pre">erlang:element/2</span></code> truncating the index to 32 bits on 64-bit builds:
+<code class="docutils literal notranslate"><span class="pre">element((1</span> <span class="pre">bsl</span> <span class="pre">32)</span> <span class="pre">+</span> <span class="pre">1,</span> <span class="pre">{a})</span></code> returned <code class="docutils literal notranslate"><span class="pre">a</span></code> instead of raising <code class="docutils literal notranslate"><span class="pre">badarg</span></code></p></li>
+<li><p>Fixed <code class="docutils literal notranslate"><span class="pre">erlang:make_tuple/2</span></code> with a count of <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">bsl</span> <span class="pre">26</span></code> or more: the count was truncated
+when computing the size to allocate and when writing the tuple header, so it returned
+a tuple with the wrong arity or wrote past the allocated heap. It now raises <code class="docutils literal notranslate"><span class="pre">badarg</span></code></p></li>
+<li><p>Fixed <code class="docutils literal notranslate"><span class="pre">binary:copy/2</span></code> writing past the end of the new binary when the size of the result
+overflows, and accepting a negative count</p></li>
+<li><p>Fixed <code class="docutils literal notranslate"><span class="pre">atom_to_binary/2</span></code> with latin1 encoding writing past the heap when the atom
+holds non-ASCII characters</p></li>
+<li><p>Fixed a memory leak in <code class="docutils literal notranslate"><span class="pre">binary_to_atom/2</span></code> and <code class="docutils literal notranslate"><span class="pre">binary_to_existing_atom/2</span></code> with <code class="docutils literal notranslate"><span class="pre">latin1</span></code>
+encoding and non-ASCII characters</p></li>
 </ul>
 </section>
 </section>
