@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Memory Management &mdash; AtomVM 0.7.0-beta.1+git.c8876738 documentation</title>
+  <title>Memory Management &mdash; AtomVM 0.7.0-beta.1+git.551aae36 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
@@ -17,7 +17,7 @@
     <link rel="canonical" href="https://doc.atomvm.org/main/memory-management.html" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=9e7e0e40"></script>
+      <script src="_static/documentation_options.js?v=8ff0b27f"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -91,6 +91,7 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#references">References</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#tuples">Tuples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#native-records">Native Records</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#maps">Maps</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#binaries">Binaries</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#heap-binaries">Heap Binaries</a></li>
@@ -512,6 +513,29 @@ digit)</p></li>
 |&lt;---------- word-size ---------&gt;|
 </pre></div>
 </div>
+</section>
+<section id="native-records">
+<h3>Native Records<a class="headerlink" href="#native-records" title="Link to this heading"></a></h3>
+<p>Records compiled with OTP 29+ native-record support are represented as boxed terms containing a boxed header (<code class="docutils literal notranslate"><span class="pre">boxed[0]</span></code>), a type tag of <code class="docutils literal notranslate"><span class="pre">0x3C</span></code> (<code class="docutils literal notranslate"><span class="pre">111100b</span></code>), a raw pointer to a shared, immutable <code class="docutils literal notranslate"><span class="pre">RecordDef</span></code> (read directly from the module’s <code class="docutils literal notranslate"><span class="pre">Recs</span></code> chunk, untagged so the GC skips it), and then <code class="docutils literal notranslate"><span class="pre">n</span></code>-many field values in declaration order. The boxed-size field is <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">+</span> <span class="pre">1</span></code> (the <code class="docutils literal notranslate"><span class="pre">+1</span></code> accounts for the def pointer), so the standard boxed walker can size the term:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>                          |&lt; 6  &gt;|
++=========================+======+
+|    boxed-size (n+1)     |111100| boxed[0]
++-------------------------+------+
+|     RecordDef * (raw, GC skip) | boxed[1]
++--------------------------------+
+|             field-1            | boxed[2]
++--------------------------------+
+|             field-2            | boxed[3]
++--------------------------------+
+|               ...              | boxed[i+1]
++--------------------------------+
+|             field-n            | boxed[n+1]
++================================+
+|                                |
+|&lt;---------- word-size ---------&gt;|
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">RecordDef</span></code> lives in the owning module’s memory (<code class="docutils literal notranslate"><span class="pre">mod-&gt;records_table</span></code>) and is treated as immutable. It carries the module atom, record name atom, an <code class="docutils literal notranslate"><span class="pre">is_exported</span></code> flag, and the declared fields (each with a name atom and an optional encoded default). Records carry only the def pointer; module name, record name, exported flag, and field names are all read through it. The def pointer is stored in <code class="docutils literal notranslate"><span class="pre">boxed[1]</span></code> without any term tag, so the garbage collector walks <code class="docutils literal notranslate"><span class="pre">boxed[2..n+1]</span></code> as terms and leaves <code class="docutils literal notranslate"><span class="pre">boxed[1]</span></code> untouched.</p>
 </section>
 <section id="maps">
 <h3>Maps<a class="headerlink" href="#maps" title="Link to this heading"></a></h3>

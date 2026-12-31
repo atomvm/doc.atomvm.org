@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>module.c &mdash; AtomVM 0.7.0-beta.1+git.c8876738 documentation</title>
+  <title>module.c &mdash; AtomVM 0.7.0-beta.1+git.551aae36 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
@@ -17,7 +17,7 @@
     <link rel="canonical" href="https://doc.atomvm.org/main/apidocs/libatomvm/src/module.c.html" />
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=9e7e0e40"></script>
+      <script src="../../../_static/documentation_options.js?v=8ff0b27f"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -206,7 +206,7 @@
 </div>
 <p>Include dependency graph for module.c:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><object data="../../../_images/graphviz-5362fb7ca8da9d2bfe86cbc5014db51f11442b1f.svg" type="image/svg+xml" class="graphviz">
+<div align="center" class="align-center"><div class="graphviz"><object data="../../../_images/graphviz-3f77b9b5c7dd2acc61f1a6df8e3a175ae4bf8849.svg" type="image/svg+xml" class="graphviz">
 <p class="warning">digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
@@ -328,6 +328,7 @@
     &quot;1&quot; -&gt; &quot;39&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;40&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;25&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;32&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;20&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;41&quot; [dir=forward tooltip=&quot;include&quot;]
@@ -823,6 +824,24 @@
 <span class="target" id="id3"></span><span class="sig-name descname"><span class="n"><span class="pre">X_OPCODE_SKIP</span></span></span><span class="sig-paren">(</span><span class="p"><span class="pre">...</span></span><span class="sig-paren">)</span> &#160;&#160;&#160; <span class="pre">NULL,</span><br /></dt>
 <dd></dd></dl>
 
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.libAtomVM.module.c.RECS_RANGE_CHECK_VALUE">
+<span class="target" id="libatomvmmodule_8c_1ac55bfeb750172ed044e4b0b6d5ee357e"></span><span class="sig-name descname"><span class="n"><span class="pre">RECS_RANGE_CHECK_VALUE</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">decode_pc</span></span>, <span class="n"><span class="pre">pc_end</span></span>, <span class="n"><span class="pre">expected_tag</span></span>, <span class="n"><span class="pre">fail_label</span></span><span class="sig-paren">)</span> <p><span class="pre">do</span> <span class="pre">{</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">\</span></p>
+<p><span class="pre">if</span> <span class="pre">(</span></p>
+<a class="reference internal" href="utils.h.html#libatomvmutils_8h_1ab10d0a221f4d7a706701b806c8135fd7"><span class="std std-ref"><span class="pre">UNLIKELY</span></span></a><p><span class="pre">((decode_pc)</span> <span class="pre">&gt;=</span> <span class="pre">(pc_end)</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">\</span></p>
+<p><span class="pre">||</span> <span class="pre">(*(decode_pc)</span> <span class="pre">&amp;0x7)</span> <span class="pre">!=</span> <span class="pre">(expected_tag)))</span> <span class="pre">{</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">\</span></p>
+<p><span class="pre">goto</span> <span class="pre">fail_label;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">\</span></p>
+<p><span class="pre">}</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">\</span></p>
+<p><span class="pre">size_t</span> <span class="pre">_len</span> <span class="pre">=</span></p>
+<a class="reference internal" href="#libatomvmmodule_8c_1a15f27f22810f10718972088fa45020a3"><span class="std std-ref"><span class="pre">record_value32_byte_len</span></span></a><p><span class="pre">(*(decode_pc));</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">\</span></p>
+<p><span class="pre">if</span> <span class="pre">(</span></p>
+<a class="reference internal" href="utils.h.html#libatomvmutils_8h_1ab10d0a221f4d7a706701b806c8135fd7"><span class="std std-ref"><span class="pre">UNLIKELY</span></span></a><p><span class="pre">(_len</span> <span class="pre">==</span> <span class="pre">0</span> <span class="pre">||</span> <span class="pre">(size_t)</span> <span class="pre">((pc_end)</span> <span class="pre">-</span> <span class="pre">(decode_pc))</span> <span class="pre">&lt;</span> <span class="pre">_len))</span> <span class="pre">{</span> <span class="pre">\</span></p>
+<p><span class="pre">goto</span> <span class="pre">fail_label;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">\</span></p>
+<p><span class="pre">}</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">\</span></p>
+<p><span class="pre">}</span> <span class="pre">while</span> <span class="pre">(0)</span></p>
+<a class="headerlink" href="#c.libAtomVM.module.c.RECS_RANGE_CHECK_VALUE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
 </div>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-typedefs">Typedefs</p>
@@ -893,6 +912,86 @@
 <dt class="sig sig-object c" id="c.libAtomVM.module.c.module_populate_atoms_table">
 <span class="target" id="libatomvmmodule_8c_1a582b066729d74c556f5cbcd08f92e6b4"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="n"><span class="pre">ModuleLoadResult</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">module_populate_atoms_table</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../atomvm-internals.html#c.Module" title="Module"><span class="n"><span class="pre">Module</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">this_module</span></span>, <span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">table_data</span></span>, <a class="reference internal" href="../../../atomvm-internals.html#c.GlobalContext" title="GlobalContext"><span class="n"><span class="pre">GlobalContext</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">glb</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.libAtomVM.module.c.module_populate_atoms_table" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.libAtomVM.module.c.record_value32_byte_len">
+<span class="target" id="libatomvmmodule_8c_1a15f27f22810f10718972088fa45020a3"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">record_value32_byte_len</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="n"><span class="pre">first_byte</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.libAtomVM.module.c.record_value32_byte_len" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.libAtomVM.module.c.record_decode_small_literal">
+<span class="target" id="libatomvmmodule_8c_1a1d36ba866c2e20dd2d2049eba7abc78e"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">record_decode_small_literal</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">pc</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">pc_end</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">value</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">byte_len</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.libAtomVM.module.c.record_decode_small_literal" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.libAtomVM.module.c.record_compact_term_byte_len">
+<span class="target" id="libatomvmmodule_8c_1a099c3bbb910ad466a58372fc3e1f2793"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">record_compact_term_byte_len</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">pc</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">pc_end</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.libAtomVM.module.c.record_compact_term_byte_len" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.libAtomVM.module.c.module_load_records_table">
+<span class="target" id="libatomvmmodule_8c_1a0c23fadf2569dc9e4e0a8cf32743ec51"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="n"><span class="pre">ModuleLoadResult</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">module_load_records_table</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../atomvm-internals.html#c.Module" title="Module"><span class="n"><span class="pre">Module</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">mod</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">recs_chunk</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">long</span></span><span class="w"> </span><span class="n"><span class="pre">recs_size</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.libAtomVM.module.c.module_load_records_table" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.libAtomVM.module.c.module_find_record_def">
+<span class="target" id="libatomvmmodule_8c_1ad1420ae4813f0d0bde7d24c122c2e4cd"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">RecordDef</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">module_find_record_def</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../../../atomvm-internals.html#c.Module" title="Module"><span class="n"><span class="pre">Module</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">mod</span></span>, <span class="n"><span class="pre">term</span></span><span class="w"> </span><span class="n"><span class="pre">record_name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.libAtomVM.module.c.module_find_record_def" title="Link to this definition"></a><br /></dt>
+<dd><p>Look up a native record definition by name atom in a single module. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mod</strong> – the module to search. </p></li>
+<li><p><strong>record_name</strong> – the record name (atom term) to look up. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>a pointer to the matching <a class="reference internal" href="module.h.html#libatomvmstruct_record_def"><span class="std std-ref">RecordDef</span></a>, or NULL if not found. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.libAtomVM.module.c.module_find_record_def_global">
+<span class="target" id="libatomvmmodule_8c_1ae766903efaba045eacbf76b677b26042"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">RecordDef</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">module_find_record_def_global</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../atomvm-internals.html#c.GlobalContext" title="GlobalContext"><span class="n"><span class="pre">GlobalContext</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">global</span></span>, <span class="n"><span class="pre">term</span></span><span class="w"> </span><span class="n"><span class="pre">module_name</span></span>, <span class="n"><span class="pre">term</span></span><span class="w"> </span><span class="n"><span class="pre">record_name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.libAtomVM.module.c.module_find_record_def_global" title="Link to this definition"></a><br /></dt>
+<dd><p>Look up a native record definition by (module, name) across all loaded modules. </p>
+<p>Resolves <code class="docutils literal notranslate"><span class="pre">module_name</span></code> through <code class="docutils literal notranslate"><span class="pre">globalcontext_get_module</span></code> (which may lazy-load from AVM packs) and then searches the module’s records table.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>global</strong> – the global context. </p></li>
+<li><p><strong>module_name</strong> – the defining-module atom term. </p></li>
+<li><p><strong>record_name</strong> – the record name atom term. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>a pointer to the matching <a class="reference internal" href="module.h.html#libatomvmstruct_record_def"><span class="std std-ref">RecordDef</span></a>, or NULL if not found. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.libAtomVM.module.c.module_decode_record_default_bigint">
+<span class="target" id="libatomvmmodule_8c_1a6491513fdfdcde69abb55dbf5093843d"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="n"><span class="pre">term</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">module_decode_record_default_bigint</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../atomvm-internals.html#c.Context" title="Context"><span class="n"><span class="pre">Context</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">ctx</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">pc</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.libAtomVM.module.c.module_decode_record_default_bigint" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.libAtomVM.module.c.module_decode_record_default">
+<span class="target" id="libatomvmmodule_8c_1a456047bc404962fd10ea6ad0488de795"></span><span class="n"><span class="pre">term</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">module_decode_record_default</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../atomvm-internals.html#c.Module" title="Module"><span class="n"><span class="pre">Module</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">mod</span></span>, <a class="reference internal" href="../../../atomvm-internals.html#c.Context" title="Context"><span class="n"><span class="pre">Context</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">ctx</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">pc</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.libAtomVM.module.c.module_decode_record_default" title="Link to this definition"></a><br /></dt>
+<dd><p>Decode a compact-term encoded default value from a record field. </p>
+<p>Mirrors the relevant arms of the interpreter’s DECODE_COMPACT_TERM macro for the subset of forms that the loader accepts inside the Recs chunk. For literal references (COMPACT_EXTENDED_LITERAL), loads the underlying literal via <code class="docutils literal notranslate"><span class="pre">module_load_literal</span></code>, which can allocate on the heap.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mod</strong> – the module that owns the encoded payload. </p></li>
+<li><p><strong>ctx</strong> – the target context (used for literal materialization). </p></li>
+<li><p><strong>pc</strong> – pointer to the first byte of the encoded value within the Recs chunk; must be a non-NULL field default pointer. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the decoded term, or <code class="docutils literal notranslate"><a class="reference internal" href="term.h.html#libatomvmterm_8h_1a3a169e9a3e0ec70a5303a1fce2a1178f"><span class="std std-ref"><span class="pre">term_invalid_term()</span></span></a></code> on unsupported encodings. </p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="c function">
 <dt class="sig sig-object c" id="c.libAtomVM.module.c.module_get_imported_function_module_and_name">
